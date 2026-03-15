@@ -1,0 +1,58 @@
+class CharacterPattern {
+
+    public static void printA() {
+        System.out.println("  *  ");
+        System.out.println(" * * ");
+        System.out.println("*****");
+        System.out.println("*   *");
+        System.out.println("*   *");
+    }
+
+    public static void printI() {
+        System.out.println("*****");
+        System.out.println("  *  ");
+        System.out.println("  *  ");
+        System.out.println("  *  ");
+        System.out.println("*****");
+    }
+
+    public static void printR() {
+        System.out.println("**** ");
+        System.out.println("*   *");
+        System.out.println("**** ");
+        System.out.println("*  * ");
+        System.out.println("*   *");
+    }
+
+    public static void printBanner(String word) {
+
+        for (char ch : word.toUpperCase().toCharArray()) {
+
+            if (ch == 'A') {
+                printA();
+            }
+            else if (ch == 'I') {
+                printI();
+            }
+            else if (ch == 'R') {
+                printR();
+            }
+
+            System.out.println(); // space between letters
+        }
+    }
+}
+import java.util.Scanner;
+
+public class BannerApp {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a word: ");
+        String word = sc.nextLine();
+
+        CharacterPattern.printBanner(word);
+    }
+}
