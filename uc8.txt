@@ -1,0 +1,69 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class CharacterPatternMap {
+
+    private Map<Character, String[]> patternMap;
+
+    public CharacterPatternMap() {
+
+        patternMap = new HashMap<>();
+
+        patternMap.put('A', new String[]{
+                "  *  ",
+                " * * ",
+                "*****",
+                "*   *",
+                "*   *"
+        });
+
+        patternMap.put('I', new String[]{
+                "*****",
+                "  *  ",
+                "  *  ",
+                "  *  ",
+                "*****"
+        });
+
+        patternMap.put('R', new String[]{
+                "**** ",
+                "*   *",
+                "**** ",
+                "*  * ",
+                "*   *"
+        });
+    }
+
+    public void renderCharacter(char ch) {
+
+        String[] pattern = patternMap.get(Character.toUpperCase(ch));
+
+        if (pattern != null) {
+            for (String line : pattern) {
+                System.out.println(line);
+            }
+        } else {
+            System.out.println("Pattern not found for " + ch);
+        }
+
+        System.out.println();
+    }
+}
+import java.util.Scanner;
+
+public class BannerApp {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        CharacterPatternMap map = new CharacterPatternMap();
+
+        System.out.print("Enter word: ");
+        String word = sc.nextLine();
+
+        for (char c : word.toCharArray()) {
+            map.renderCharacter(c);
+        }
+    }
+}
